@@ -1,0 +1,17 @@
+# Mini AI-Native Dev Lab
+
+## Objetivo
+
+Laboratório local full stack com frontend, backend, API, banco e uso inicial de agente de IA no editor.
+
+## Como executar
+
+```bash
+docker compose up --build
+```
+
+## Endereços
+
+- **Frontend:** http://localhost:8080
+- **API:** http://localhost:8000/projects
+- **Docs da API:** http://localhost:8000/docs
