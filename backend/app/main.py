@@ -1,12 +1,23 @@
-from fastapi import FastAPI
+"""Rotas HTTP do Painel de Demandas e Ações."""
+
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import init_db, list_projects
+from app.database import (
+  init_db,
+  list_demands,
+  get_demand_by_id,
+  create_demand,
+  update_demand,
+  delete_demand,
+)
+from app.schemas import DemandCreate, DemandUpdate
+from app.services import build_summary, normalize_status
 
 app = FastAPI(
-  title="Mini AI-Native Dev Lab API",
-  description="API simples para o laboratório local full stack",
-  version="1.0.0",
+  title="Painel de Demandas e Ações API",
+  description="API educacional para gerir demandas locais",
+  version="2.0.0",
 )
 
 app.add_middleware(
@@ -28,6 +39,48 @@ def health():
   return {"status": "ok"}
 
 
-@app.get("/projects")
-def get_projects():
-  return {"projects": list_projects()}
+@app.get("/demands")
+def get_demands():
+  return {"demands": list_demands()}
+
+
+@app.get("/summary")
+def get_summary_route():
+  return build_summary()
+
+
+@app.post("/demands")
+def create_demand_route(demand: DemandCreate):
+  new_demand = create_demand(
+    title=demand.title,
+    category=demand.category,
+    description=demand.description,
+    status=normalize_status(demand.status),
+    owner=demand.owner,
+    created_at=demand.created_at,
+  )
+  return {"message": "Demanda criada com sucesso.", "demand": new_demand}
+
+
+@app.put("/demands/{demand_id}")
+def update_demand_route(demand_id: int, demand: DemandUpdate):
+  if not get_demand_by_id(demand_id):
+    raise HTTPException(status_code=404, detail="Demanda não encontrada.")
+  updated = update_demand(
+    demand_id=demand_id,
+    title=demand.title,
+    category=demand.category,
+    description=demand.description,
+    status=normalize_status(demand.status),
+    owner=demand.owner,
+    created_at=demand.created_at,
+  )
+  return {"message": "Demanda atualizada com sucesso.", "demand": updated}
+
+
+@app.delete("/demands/{demand_id}")
+def delete_demand_route(demand_id: int):
+  if not get_demand_by_id(demand_id):
+    raise HTTPException(status_code=404, detail="Demanda não encontrada.")
+  delete_demand(demand_id)
+  return {"message": "Demanda removida com sucesso."}
