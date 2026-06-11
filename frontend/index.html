@@ -3,36 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mini AI-Native Dev Lab</title>
+    <title>Painel de Demandas e Ações</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header class="container">
-      <h1>Mini AI-Native Dev Lab</h1>
-      <p>
-        Laboratório local full stack com frontend, backend, API, banco, Docker,
-        Git e apoio de agente de IA no editor.
-      </p>
+      <h1>Painel de Demandas e Ações</h1>
+      <p>Sistema base da disciplina Projeto de Extensão em Software Full Stack.</p>
     </header>
     <main class="container">
       <section class="card">
-        <h2>Serviços do laboratório</h2>
-        <ul>
-          <li>Frontend estático em Nginx</li>
-          <li>Backend em FastAPI</li>
-          <li>Banco local em SQLite</li>
-          <li>Orquestração com Docker Compose</li>
-        </ul>
-        <button id="load-projects-btn" type="button">Carregar projetos</button>
+        <h2>Resumo por status</h2>
+        <div id="summary-box">Carregando resumo...</div>
       </section>
       <section class="card">
-        <h2>Projetos carregados da API</h2>
+        <h2>Cadastrar demanda</h2>
+        <form id="demand-form">
+          <label>
+            Título
+            <input type="text" id="title" required />
+          </label>
+          <label>
+            Categoria
+            <input type="text" id="category" required />
+          </label>
+          <label>
+            Descrição
+            <textarea id="description" rows="3" required></textarea>
+          </label>
+          <label>
+            Status
+            <select id="status">
+              <option value="pendente">pendente</option>
+              <option value="em andamento">em andamento</option>
+              <option value="concluída">concluída</option>
+            </select>
+          </label>
+          <label>
+            Responsável
+            <input type="text" id="owner" required />
+          </label>
+          <button type="submit">Cadastrar</button>
+        </form>
+        <div id="form-status"></div>
+      </section>
+      <section class="card">
+        <h2>Lista de demandas</h2>
+        <button id="reload-btn" type="button">Atualizar lista</button>
         <div id="status-box">Aguardando carregamento...</div>
-        <ul id="project-list"></ul>
+        <ul id="demand-list"></ul>
       </section>
     </main>
     <footer class="container">
-      <p>ETAPA 1 - Preparação do Ambiente</p>
+      <p>Painel de Demandas e Ações — laboratório local</p>
     </footer>
     <script src="./app.js"></script>
   </body>

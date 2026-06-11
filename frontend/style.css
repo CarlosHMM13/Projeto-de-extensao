@@ -80,13 +80,13 @@ button:disabled {
   cursor: not-allowed;
 }
 
-#project-list {
+#demand-list {
   list-style: none;
-  margin: 0;
+  margin: 1rem 0 0;
   padding-left: 0;
 }
 
-#project-list li {
+#demand-list li {
   padding: 0.65rem 0.85rem;
   border: 1px solid #d8e1ee;
   border-radius: 8px;
@@ -94,13 +94,49 @@ button:disabled {
   background: #fafbff;
 }
 
-#project-list li strong {
+#demand-list li strong {
   display: block;
   color: #1f2937;
   font-weight: 600;
 }
 
-#project-list li span {
+#demand-list li span {
   font-size: 0.875rem;
   color: #6b7280;
+}
+
+#demand-list li p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+#demand-form label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+#demand-form input,
+#demand-form textarea,
+#demand-form select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid #d8e1ee;
+  border-radius: 8px;
+  font: inherit;
+}
+
+#form-status {
+  margin-top: 0.75rem;
+}
+
+#summary-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: #eef4ff;
+}
+
+#reload-btn {
+  margin-bottom: 0.75rem;
 }
