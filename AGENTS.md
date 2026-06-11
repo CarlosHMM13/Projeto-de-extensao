@@ -23,7 +23,7 @@ Este projeto é um mini laboratório local full stack para fins educacionais.
 
    - `docker compose up --build`
    - http://localhost:8080
-   - http://localhost:8000/projects
+   - http://localhost:8000/demands
    - http://localhost:8000/docs
 
 8. Sugerir mudanças compatíveis com iniciantes.

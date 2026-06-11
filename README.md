@@ -1,40 +1,47 @@
-# Mini AI-Native Dev Lab
+# Painel de Demandas e Ações
 
-Laboratório local **full stack** (página web + API + base de dados) para aprender com Docker e, no editor, com apoio de agente de IA.
+## Objetivo
 
-## O que tens neste projeto
+Sistema base da disciplina Projeto de Extensão em Software Full Stack.
 
-| Parte        | O que é |
-|-------------|---------|
-| **Frontend** | Página estática (HTML/CSS/JS) servida pelo Nginx. |
-| **Backend**  | API em Python (FastAPI) que lê e devolve dados. |
-| **Banco**    | SQLite (ficheiro) com exemplos de “projetos”. |
-| **Docker**   | Sobe frontend e backend com um único comando. |
+## Funcionalidades
 
-## Antes de começar
+- cadastrar demandas
+- listar demandas
+- excluir demandas
+- exibir resumo por status
 
-- Instala o [Docker Desktop](https://www.docker.com/products/docker-desktop/) (ou equivalente) e deixa-o a correr.
-- Garante que as portas **8080** e **8000** estão livres.
+## Tecnologias
+
+- FastAPI
+- SQLite
+- HTML
+- CSS
+- JavaScript
+- Docker
+- Docker Compose
+- Git
 
 ## Como executar
 
-Na pasta deste repositório (onde está `docker-compose.yml`):
+Na pasta do projeto (onde está o `docker-compose.yml`):
 
 ```bash
 docker compose up --build
 ```
 
-Aguarda até os serviços arrancarem. Para parar: `Ctrl+C` no terminal, ou noutro terminal na mesma pasta: `docker compose down`.
+## Endereços úteis
 
-## Onde testar no browser
+| O quê | URL |
+|-------|-----|
+| Página | http://localhost:8080 |
+| API (lista) | http://localhost:8000/demands |
+| Resumo | http://localhost:8000/summary |
+| Documentação | http://localhost:8000/docs |
 
-| O quê | URL | O que deves ver |
-|-------|-----|-----------------|
-| Página do lab | http://localhost:8080 | Interface; botão **Carregar projetos** lista dados da API. |
-| Saúde da API | http://localhost:8000/health | `{"status":"ok"}` |
-| Lista em JSON | http://localhost:8000/projects | Objeto com `projects` (vários itens). |
-| Documentação da API | http://localhost:8000/docs | Página Swagger para experimentar rotas. |
+Para parar os containers: `Ctrl+C` no terminal, ou `docker compose down` noutro terminal na mesma pasta.
 
-## Ficheiro `AGENTS.md`
+## Documentação extra
 
-Orientações para **agentes de IA** no editor (simplicidade, como testar). Não afeta a execução da aplicação.
+- `ARCHITECTURE.md` — visão da arquitetura
+- `AGENTS.md` — orientações para agentes de IA no editor

@@ -1,37 +1,33 @@
-# Arquitetura do Mini AI-Native Dev Lab
+# Arquitetura do Painel de Demandas e Ações
 
-Este documento descreve, em traços largos, **como as peças do laboratório se ligam**. Não precisas de decorar nomes técnicos; o objetivo é perceber o fluxo.
+Este projeto possui uma arquitetura simples de aplicação web full stack.
 
-## Visão geral
+## Frontend
 
-Tens **dois serviços** a correr em contentores Docker, orchestrados pelo `docker-compose.yml`:
+O frontend foi construído com HTML, CSS e JavaScript puro.
 
-1. **Frontend** — Nginx serve ficheiros estáticos (HTML, CSS, JavaScript) da pasta `frontend/`.
-2. **Backend** — Uma aplicação Python (FastAPI) expõe uma **API HTTP** e lê/grava dados num ficheiro SQLite.
+Ele exibe o formulário de cadastro, a lista de demandas e o painel resumo.
 
-O teu **navegador** fala com as **duas** coisas: carrega a página na porta **8080** e, quando clicas em “Carregar projetos”, o JavaScript na página pede dados à API na porta **8000**.
+## Backend
 
-## Fluxo de um pedido típico
+O backend foi construído com FastAPI.
 
-1. Abres `http://localhost:8080` → o Nginx devolve `index.html`, `style.css` e `app.js`.
-2. Clicas no botão → o `app.js` faz `fetch` para `http://localhost:8000/projects`.
-3. O FastAPI recebe o pedido, consulta o SQLite (ficheiro em `/data/lab.db` dentro do contentor, persistido pelo volume `lab_data`) e devolve JSON.
-4. O browser mostra a lista na página.
+Ele oferece rotas para listar, criar, atualizar, excluir demandas e gerar resumo.
 
-O backend permite pedidos vindos de `http://localhost:8080` graças à configuração **CORS** (evita que o browser bloqueie chamadas “entre portas diferentes”).
+## Banco de dados
 
-## Onde está cada coisa
+O banco utilizado é SQLite.
 
-| Peça | Pasta ou ficheiro | Função |
-|------|-------------------|--------|
-| Página e script do utilizador | `frontend/` | Interface e chamada à API. |
-| Rotas e arranque da API | `backend/app/main.py` | Endpoints como `/health` e `/projects`. |
-| Base de dados | `backend/app/database.py` + volume Docker | Criação da tabela, dados iniciais, leitura. |
-| Receita dos serviços | `docker-compose.yml` | Portas, imagens, volumes, ordem de arranque. |
+Ele armazena as demandas cadastradas no sistema.
 
-## Ideias úteis para iniciantes
+## Infraestrutura
 
-- **Frontend e backend são processos separados** — por isso usam portas diferentes (8080 vs 8000).
-- **API** aqui significa “URLs HTTP com JSON”: o contrato entre a página e o servidor.
-- **SQLite** é um ficheiro de base de dados; não há um servidor de base “extra” neste lab.
-- **`AGENTS.md`** orienta assistentes de IA no editor; não faz parte da arquitetura em execução.
+O sistema roda localmente com Docker e Docker Compose.
+
+Isso permite que o ambiente funcione de forma reproduzível.
+
+## Papel da IA
+
+A IA pode ser usada como apoio para explicar, revisar e comparar soluções.
+
+Nesta etapa, a referência principal é o gabarito oficial do projeto.
